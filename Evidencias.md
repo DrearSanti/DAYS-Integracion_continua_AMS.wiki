@@ -143,4 +143,21 @@ Responsable: Antonio
 
 ## Historial de commits
 
-(Captura del historial de la rama main donde se vea el orden rojo, verde, rojo, verde y los autores de cada commit.)
+Responsable: Santiago
+
+<img src="https://raw.githubusercontent.com/wiki/DrearSanti/DAYS-Integracion_continua_AMS/imagenes/11-historial-commits.png" width="700" alt="Historial de commits de main"/>
+
+*Figura. Historial de main: cada commit muestra su autor y el resultado de su pipeline (check verde o X roja).*
+
+| Orden | Commit | Autor | Mensaje | Pipeline |
+|---|---|---|---|---|
+| 1 | `e7dad1a` | DrearSanti | Primer pipeline: agrega integrantes.txt | Verde |
+| 2 | `f33dcae` | technologybyteo | TDD Red: prueba de nota necesaria en el tercer corte | Rojo (compilación) |
+| 3 | `9ba67d8` | technologybyteo | TDD Red: método vacío para que compile | Rojo (pruebas fallidas) |
+| 4 | `67c57ef` | technologybyteo | TDD Green: implementación de nota necesaria en el tercer corte | Verde |
+| 5 | `2a3bf7f` | antobeni07 | Cobertura Red: método concepto sin pruebas | Rojo (cobertura 74.2%) |
+| 6 | `447745b` | antobeni07 | Cobertura Green: pruebas de concepto | Verde |
+| 7 | `1eada05` | DrearSanti | Agrega badge de estado del pipeline al README | Verde (PR #2) |
+| 8 | `184da9d` | DrearSanti | Merge pull request #2 from DrearSanti/prueba/pr-verde | Verde |
+
+Explicación: el historial muestra el orden pedido por el taller (verde, rojo, verde, rojo, verde) y quién hizo cada paso. No se reescribió el historial: no hubo force push ni squash, y el PR #2 se integró con merge commit, por eso aparece el commit de merge `184da9d`. El commit del PR #1 (`5378593`) no está en main porque ese Pull Request se cerró sin fusionar.
