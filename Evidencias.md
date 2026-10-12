@@ -43,20 +43,34 @@ Explicación: el push del commit se hizo antes de habilitar Actions en el fork, 
 
 Responsable: Mateo
 
-- Commit que contiene solo la prueba NotaNecesariaTest: (hash y mensaje)
-- Enlace a la ejecución en rojo: (URL)
-- Captura del log del error de compilación: (imagen)
-- Explicación del error: (por qué no compila y qué significa en TDD)
-- Variante opcional: log del rojo por pruebas fallidas con el método vacío y comparación entre ambos logs.
+### Rojo por compilación
+
+- Commit: `f33dcae` — "TDD Red: prueba de nota necesaria en el tercer corte"
+- Ejecución: [CI #2](https://github.com/DrearSanti/DAYS-Integracion_continua_AMS/actions/runs/38076339495)
+
+**Qué pasó:** se subió solo el archivo `NotaNecesariaTest.java`, que llama al método `notaNecesariaTercerCorte`, que todavía no existía en `CalculadoraNotas`. Al compilar las pruebas, el compilador respondió `cannot find symbol` porque no encontró ese método. Como el código ni siquiera compila, Maven se detiene antes de ejecutar cualquier prueba.
+
+**Por qué es esperado:** en TDD primero se escribe la prueba que describe el comportamiento que queremos y después el código. Que el pipeline quede en rojo confirma que la prueba exige algo que todavía no existe; no es un fracaso, es el punto de partida del ciclo.
+
+### Rojo por pruebas fallidas (variante opcional)
+
+- Commit: `9ba67d8` — "TDD Red: método vacío para que compile"
+- Ejecución: [CI #3](https://github.com/DrearSanti/DAYS-Integracion_continua_AMS/actions/runs/38080135067)
+
+**Qué pasó:** se agregó el método con `return 0;`. Ahora el proyecto compila y las pruebas sí se ejecutan, pero sus aserciones fallan porque el método no calcula nada (se esperaba, por ejemplo, 3.0 y llegó 0.0).
+
+**Comparación:** en CI #2 el error viene del compilador y ninguna prueba corre; en CI #3 el código compila y el error viene de JUnit, que reporta qué aserción falló y con qué valores. El primero dice "falta código"; el segundo, "el código existe pero hace algo incorrecto".
 
 ## 3. TDD: fase Green (paso 3)
 
 Responsable: Mateo
 
-- Commit con la implementación: (hash y mensaje)
-- Enlace a la ejecución en verde: (URL)
-- Captura de la ejecución en verde: (imagen)
-- Explicación: (qué reglas se implementaron y por qué ahora pasan las pruebas)
+- Commit: `67c57ef` — "TDD Green: implementación de nota necesaria en el tercer corte"
+- Ejecución: [CI #4](https://github.com/DrearSanti/DAYS-Integracion_continua_AMS/actions/runs/38190739578)
+- Pruebas: 16 de 16 pasando · Cobertura de líneas: **[__]%**
+
+**Qué pasó:** se implementó `notaNecesariaTercerCorte` despejando la fórmula de la definitiva: `(3.0 - 0.3·corte1 - 0.3·corte2) / 0.4`. Se usa `BigDecimal` para evitar errores de punto flotante y se redondea hacia arriba a una décima (`RoundingMode.CEILING`), para que la nota indicada siempre alcance para aprobar; con redondeo normal se podría indicar una nota que se queda corta por centésimas. Si el resultado supera 5.0 se lanza `IllegalStateException` (ya no es posible aprobar), y si es negativo se devuelve 0.0. Las entradas se validan con el mismo método `validar` del resto de la clase. Las 5 pruebas nuevas y las 11 existentes pasan.
+
 ## 4. Rojo por cobertura (paso 4)
 
 Responsable: Antonio
