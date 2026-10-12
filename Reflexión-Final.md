@@ -4,7 +4,14 @@ Cada pregunta la redacta su responsable y Santiago consolida el texto final. La 
 
 Responsable: Mateo
 
-(Usar los logs reales de la página Evidencias como ejemplo de cada tipo de rojo.)
+Los tres dejan el pipeline en rojo, pero fallan en etapas distintas de Maven y significan cosas diferentes:
+
+- **Compilación** (CI #2): el código no se puede construir. En nuestro caso, `cannot find symbol`, porque la prueba usaba un método que no existía. No se ejecuta ninguna prueba.
+- **Pruebas fallidas** (CI #3): el código compila y las pruebas corren, pero alguna aserción no se cumple (se esperaba 3.0 y llegó 0.0). El comportamiento es incorrecto.
+- **Cobertura** (CI #5): compila y todas las pruebas pasan, pero `jacoco:check` encuentra que solo el 74% de las líneas fue ejecutado, por debajo del 80% exigido. El código puede estar bien; lo que falta es evidencia de que se probó.
+
+Leer en qué paso y con qué mensaje falla el log es lo que permite saber qué arreglar.
+
 
 ## 2. Qué garantiza y qué no garantiza un 80% de cobertura
 
