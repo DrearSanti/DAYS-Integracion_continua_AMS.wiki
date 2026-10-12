@@ -14,13 +14,34 @@ Responsable: Antonio
 
 ## 3. Por qué el umbral de cobertura se define en el pom.xml y no en el YAML
 
-Responsable: Santiago
+- **Una sola fuente de verdad.** El 0.80 está en una única propiedad (`jacoco.cobertura.minima`). Si también estuviera en el YAML habría dos valores que con el tiempo pueden contradecirse.
+- **Mismo resultado en local y en CI.** Como el chequeo es parte de `mvn verify`, falla igual en nuestra máquina que en el runner. Si el umbral viviera solo en el YAML, un cambio podría pasar en local y fallar en el pipeline, y nos enteraríamos tarde.
+- **Separación entre política y orquestación.** El build dice qué es calidad suficiente; el YAML solo dice cuándo y dónde se evalúa. Por eso el mismo pom.xml funciona en GitLab CI (carpeta `gitlab/`) cambiando solo la sintaxis del pipeline.
+- **El cambio queda revisado.** Bajar el umbral exige modificar el pom.xml, lo que queda en el historial y pasa por un Pull Request.
+- **Límite.** El pom.xml se puede editar en el mismo Pull Request que se quiere aprobar. Por eso la protección completa necesita además que otro integrante revise, como pide el Proyecto 3.
+
+Decisión, en formato ADR corto: en un proyecto con local y CI, ubicamos el umbral en el build en lugar del YAML; la alternativa descartada fue un paso del pipeline que leyera el porcentaje y fallara, que solo protege en CI. La consecuencia es que cualquiera que corra `mvn verify` recibe la misma respuesta.
 
 (Pensar en el resultado idéntico en la máquina local y en el servidor de CI.)
 
 ## 4. Qué habría que agregarle a este pipeline para cumplir la entrega 3 del proyecto
 
-Responsable: Santiago, con aportes de Mateo y Antonio
+| Requisito | Estado en este taller | Qué falta |
+|---|---|---|
+| Workflow en cada push y Pull Request | Cubierto (`on: push` y `pull_request` hacia main) | Copiarlo al repositorio del proyecto y ajustar rutas y versión de Java |
+| Pruebas unitarias y de integración del Corte 2 | Solo unitarias (Surefire) | Ejecutar también las de integración, idealmente separadas en su propia fase (por ejemplo con maven-failsafe-plugin) |
+| Umbral de cobertura del dominio de al menos 70% | Umbral de 80% sobre todo el proyecto (BUNDLE) | Medir y exigir el umbral sobre el paquete de dominio, no sobre todo el proyecto |
+| Reportes como artefactos | Cubierto (`reportes` con Surefire y JaCoCo, con `if: always()`) | Mantenerlo y agregar los reportes de integración |
+| Caché de dependencias y tiempo menor a 10 minutos | Caché de Maven incluida; nuestras ejecuciones tardaron menos de 30 s | Medir el tiempo real con Spring Boot y las pruebas de integración |
+| main protegida con revisión de otro integrante | Ruleset con Pull Request y check obligatorio | Exigir al menos una aprobación de otro integrante |
+| Badge de estado en el README | (completar: se agrega en el paso 5) | Mantenerlo en el README del proyecto |
+| Construcción de imagen Docker, escaneos de seguridad y despliegue | No incluido | Construir la imagen, escanear dependencias e imagen y desplegar automáticamente |
+
+Faltante más importante para la calidad arquitectónica: medir el umbral sobre el dominio. En una arquitectura hexagonal como la de nuestro proyecto (Pet Finder, Spring Boot), el dominio es la parte que no depende de frameworks y concentra las reglas de negocio; un 80% global puede esconder un dominio poco probado detrás de adaptadores muy cubiertos.
+
+Idea que evaluaremos: agregar una prueba con ArchUnit que verifique que el paquete de dominio no importa Spring ni JPA. El pipeline la ejecutaría en cada commit y funcionaría como una compuerta de la arquitectura, igual que JaCoCo lo es de la cobertura.
+
+Decisión, en formato ADR corto: para la entrega 3 proponemos aplicar el umbral al paquete de dominio; la alternativa descartada es mantener el umbral global, que es más simple pero no dice nada de la parte crítica. La consecuencia es que los adaptadores pueden tener menos cobertura sin bloquear el build, y eso hay que compensarlo con pruebas de integración.
 
 Elementos del checklist del Proyecto 3 y estado actual:
 
@@ -37,4 +58,4 @@ Elementos del checklist del Proyecto 3 y estado actual:
 
 ## Aprendizajes del equipo
 
-(Un párrafo corto por integrante sobre lo que más le sirvió o le costó.)
+**Santiago:** lo que más me sirvió fue ver que el pipeline no es magia: ejecuta el mismo `mvn verify` que yo corro en mi máquina, en una máquina limpia, y por eso su resultado es confiable. También aprendí que en un fork los workflows vienen deshabilitados y que GitHub no ejecuta los pushes recibidos mientras lo están, por eso nuestra primera ejecución fue manual. Lo que más me costó fue entender la diferencia entre las capas: qué decide el pom.xml, qué decide el YAML y qué decide el ruleset.
