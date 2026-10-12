@@ -76,6 +76,9 @@ Responsable: Mateo
 - Commit: `67c57ef` — "TDD Green: implementación de nota necesaria en el tercer corte"
 - Ejecución: [CI #4](https://github.com/DrearSanti/DAYS-Integracion_continua_AMS/actions/runs/38190739578)
 - Pruebas: 16 de 16 pasando · Cobertura de líneas: **[__]%**
+<img width="660" height="1434" alt="image" src="https://github.com/user-attachments/assets/7d1b110b-b16a-413c-9ca7-ac0c02121622" />
+
+*Figura 16. Log de CI #3: el código compila, pero Surefire reporta pruebas fallidas (There are test failures)*
 
 <img width="660" height="1434" alt="image" src="https://github.com/user-attachments/assets/523f1229-11fb-40ca-a71e-f178245ef15b" />
 
