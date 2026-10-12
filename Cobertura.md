@@ -1,26 +1,34 @@
-Responsable: Antonio
+# Cobertura
 
 ## Qué mide JaCoCo
 
-(Explicar qué significa cobertura de líneas y cómo se calcula el 0.74 contra el 0.80 del mensaje de error.)
+JaCoCo instrumenta el bytecode mientras corren las pruebas y registra qué líneas se ejecutaron. La cobertura de líneas es: líneas ejecutadas por al menos una prueba ÷ líneas ejecutables totales. La regla está en el `pom.xml` (propiedad `jacoco.cobertura.minima = 0.80`) y la verifica el objetivo `jacoco:check` durante `mvn verify`.
 
-## Reporte HTML
+## Antes y después
 
-- Captura de target/site/jacoco/index.html descargado del artefacto, antes de agregar las pruebas: (imagen)
-- Captura del mismo reporte después de agregar las pruebas: (imagen)
-- Porcentaje de cobertura inicial: (completar)
-- Porcentaje de cobertura final: (completar)
+| Momento | Commit | Ejecución | Pruebas | Cobertura de líneas |
+|---|---|---|---|---|
+| Después del TDD | `67c57ef` | CI #4 | 16 / 16 | [__]% |
+| Rojo por cobertura | `2a3bf7f` | CI #5 | 16 / 16 | 74.2% (23 de 31) |
+| Recuperación | `447745b` | CI #6 | 26 / 26 | [__]% |
 
-## Pruebas agregadas para recuperar el verde
+## Pruebas agregadas
 
-| Prueba | Caso que cubre | Qué verifica (aserción) |
+| Entrada | Rama que cubre | Aserción |
 |---|---|---|
-| (completar) | (completar) | (completar) |
+| 5.0 | Excelente (máximo) | `assertEquals("Excelente", ...)` |
+| 4.5 | Excelente (límite inferior) | `assertEquals("Excelente", ...)` |
+| 4.4 | Sobresaliente (justo debajo de 4.5) | `assertEquals("Sobresaliente", ...)` |
+| 4.0 | Sobresaliente (límite inferior) | `assertEquals("Sobresaliente", ...)` |
+| 3.9 | Aprobado (justo debajo de 4.0) | `assertEquals("Aprobado", ...)` |
+| 3.0 | Aprobado (nota aprobatoria exacta) | `assertEquals("Aprobado", ...)` |
+| 2.9 | Reprobado (justo debajo de 3.0) | `assertEquals("Reprobado", ...)` |
+| 0.0 | Reprobado (mínimo) | `assertEquals("Reprobado", ...)` |
+| -0.1 | Entrada inválida | `assertThrows(IllegalArgumentException.class, ...)` |
+| 5.1 | Entrada inválida | `assertThrows(IllegalArgumentException.class, ...)` |
 
-Criterio de calidad: cada prueba debe tener al menos una aserción relevante. No se baja ni se elimina el umbral del 80% en ningún momento.
+Los límites se prueban por los dos lados (4.5 y 4.4, 4.0 y 3.9, 3.0 y 2.9), porque ahí es donde un `>=` mal escrito como `>` pasaría desapercibido.
 
-## Qué garantiza y qué no garantiza el 80%
+## Qué garantiza y qué no el 80%
 
-- Garantiza: (completar)
-- No garantiza: (completar)
-- Ejemplo de por qué una prueba sin aserciones también suma cobertura: (completar)
+Garantiza que al menos el 80% de las líneas se ejecutó durante alguna prueba, y que si alguien agrega código sin probar, el pipeline lo detecta. No garantiza que ese código haga lo correcto: una prueba que llama a `concepto(4.5)` sin ninguna aserción también marcaría esas líneas como cubiertas y el porcentaje subiría igual. Por eso las pruebas de recuperación verifican el resultado esperado en cada caso.
