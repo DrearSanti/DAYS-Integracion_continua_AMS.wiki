@@ -31,4 +31,7 @@ Documentar la configuración, ejecución e interpretación de un pipeline de Int
 
 ## Resumen del resultado
 
-(completar al final: estado final del pipeline, cobertura alcanzada y estado de la rama protegida)
+- Pipeline: en verde en main. La última ejecución (merge del PR #2, commit `184da9d`) corrió 26 pruebas sin fallos y terminó en BUILD SUCCESS: https://github.com/DrearSanti/DAYS-Integracion_continua_AMS/actions/runs/38206317217
+- Cobertura: 100% de líneas (31 de 31) con el umbral del 80% intacto en el `pom.xml`. Durante el taller bajó a 74.2% al agregar `concepto()` sin pruebas y se recuperó con pruebas que verifican cada rama.
+- Ciclo completo en el historial: primer pipeline en verde, rojo por compilación y por pruebas fallidas (TDD Red), verde (TDD Green), rojo por cobertura y recuperación a verde.
+- Rama protegida: el ruleset `proteger-main` está activo y exige Pull Request y el check "Build, pruebas y cobertura". El PR #1 quedó bloqueado por una prueba fallida y se cerró sin fusionar; el PR #2 (badge del README) pasó el check y se fusionó con merge commit.
