@@ -57,21 +57,52 @@ Responsable: Mateo
 - Enlace a la ejecución en verde: (URL)
 - Captura de la ejecución en verde: (imagen)
 - Explicación: (qué reglas se implementaron y por qué ahora pasan las pruebas)
-
 ## 4. Rojo por cobertura (paso 4)
 
 Responsable: Antonio
 
-- Commit que agrega el método sin pruebas: (hash y mensaje)
-- Enlace a la ejecución en rojo: (URL)
-- Captura del mensaje de JaCoCo con la regla violada: (imagen)
-- Explicación: (por qué el pipeline falla aunque todas las pruebas pasen)
+- Commit: `2a3bf7f` — "Cobertura Red: método concepto sin pruebas"
+- Ejecución: [CI #5](https://github.com/DrearSanti/DAYS-Integracion_continua_AMS/actions/runs/38201906773)
+- Pruebas: 16 de 16 pasando · Cobertura de líneas: **74.2% (23 de 31)**
+<img width="660" height="1434" alt="image" src="https://github.com/user-attachments/assets/77e0f8dc-d5f7-4d56-aaa7-715a64431a49" />
+
+*Figura 6. Resumen de CI #5: cobertura de líneas 74.2% (23 de 31)*
+<img width="660" height="1434" alt="image" src="https://github.com/user-attachments/assets/5d298b09-d2a8-4c0d-ad3d-ad9b45c84eac" />
+
+*Figura 7. Log de CI #5: las 16 pruebas pasan sin fallos*
+
+<img width="660" height="1434" alt="image" src="https://github.com/user-attachments/assets/0c146dd5-831d-4d7a-9c1b-03fb3f0644b6" />
+
+*Figura 8. Log de CI #5: JaCoCo rompe el build porque la cobertura (0.74) está por debajo del mínimo (0.80)*
+
+**Qué pasó:** se agregó el método `concepto()` sin ninguna prueba. Las 16 pruebas pasaron, pero ninguna ejecuta las 8 líneas nuevas, así que la cobertura bajó a 74.2%. En la fase `verify`, el objetivo `jacoco:check (verificar-umbral)` compara ese valor con el mínimo de 0.80 definido en el `pom.xml` y rompe el build con el mensaje: `Rule violated for bundle calculadora-notas: lines covered ratio is 0.74, but expected minimum is 0.80`.
+
+El pipeline puede fallar aunque todas las pruebas pasen, porque el umbral de cobertura es una condición de calidad independiente. Los pasos "Resumen de cobertura" y "Publicar reportes" se ejecutaron aunque el build falló, gracias a `if: always()` en el YAML, así que el reporte de JaCoCo queda disponible justo cuando más se necesita.
 
 ## 5. Recuperación a verde por cobertura (paso 4)
 
 Responsable: Antonio
 
-- Commit con las pruebas que faltaban: (hash y mensaje)
-- Enlace a la ejecución en verde: (URL)
-- Captura de la ejecución en verde: (imagen)
-- Explicación: (qué casos se probaron y qué verifican las aserciones)
+- Commit: `447745b` — "Cobertura Green: pruebas de concepto"
+- Ejecución: [CI #6](https://github.com/DrearSanti/DAYS-Integracion_continua_AMS/actions/runs/38203111738)
+- Pruebas: 26 de 26 pasando · Cobertura de líneas: **[__]%**
+<img width="660" height="1434" alt="image" src="https://github.com/user-attachments/assets/9a0bf712-37ef-4add-8183-8c4f7ecf5892" />
+
+*Figura 9. CI #6 en verde: todos los pasos del job se completaron*
+
+<img width="660" height="1434" alt="image" src="https://github.com/user-attachments/assets/b72a67a2-66c7-4e5a-a8a7-28c3ee16c923" />
+
+*Figura 10. Log de CI #6: 26 pruebas sin fallos (21 en CalculadoraNotasTest y 5 en NotaNecesariaTest)*
+
+<img width="660" height="1434" alt="image" src="https://github.com/user-attachments/assets/b0877bff-8027-4f6e-9c14-2f0a136c5798" />
+
+*Figura 11. Log de CI #6: JaCoCo confirma que se cumple el umbral y el build termina en BUILD SUCCESS*
+
+
+**Qué pasó:** se agregaron 10 casos de prueba para `concepto()` que recorren las cuatro ramas, sus valores límite y las entradas inválidas. Todas tienen aserciones. El log muestra `All coverage checks have been met` y `BUILD SUCCESS`, sin modificar el umbral del `pom.xml`.
+
+> Nota: Antonio estaba en un retiro sin acceso a computador. Con su autorización y la del profesor, su parte se subió desde su cuenta con apoyo del equipo.
+
+## Historial de commits
+
+(Captura del historial de la rama main donde se vea el orden rojo, verde, rojo, verde y los autores de cada commit.)
