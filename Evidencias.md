@@ -77,6 +77,15 @@ Responsable: Mateo
 - Ejecución: [CI #4](https://github.com/DrearSanti/DAYS-Integracion_continua_AMS/actions/runs/38190739578)
 - Pruebas: 16 de 16 pasando · Cobertura de líneas: **[__]%**
 
+<img width="660" height="1434" alt="image" src="https://github.com/user-attachments/assets/523f1229-11fb-40ca-a71e-f178245ef15b" />
+
+*Figura 17. CI #4 en verde: todos los pasos del job se completaron*
+
+<img width="660" height="1434" alt="image" src="https://github.com/user-attachments/assets/dcad2e8a-0304-43c8-9483-f1c3cb9bdf36" />
+
+*Figura 18. Log de CI #4: las 16 pruebas pasan (11 existentes y 5 nuevas de NotaNecesariaTest)*
+
+
 **Qué pasó:** se implementó `notaNecesariaTercerCorte` despejando la fórmula de la definitiva: `(3.0 - 0.3·corte1 - 0.3·corte2) / 0.4`. Se usa `BigDecimal` para evitar errores de punto flotante y se redondea hacia arriba a una décima (`RoundingMode.CEILING`), para que la nota indicada siempre alcance para aprobar; con redondeo normal se podría indicar una nota que se queda corta por centésimas. Si el resultado supera 5.0 se lanza `IllegalStateException` (ya no es posible aprobar), y si es negativo se devuelve 0.0. Las entradas se validan con el mismo método `validar` del resto de la clase. Las 5 pruebas nuevas y las 11 existentes pasan.
 
 ## 4. Rojo por cobertura (paso 4)
