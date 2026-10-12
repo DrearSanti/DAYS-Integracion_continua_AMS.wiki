@@ -43,7 +43,7 @@ Responsable: Santiago, con aportes de Mateo y Antonio
 | Reportes como artefactos | Cubierto (`reportes` con Surefire y JaCoCo, con `if: always()`) | Mantenerlo y agregar los reportes de integración |
 | Caché de dependencias y tiempo menor a 10 minutos | Caché de Maven incluida; nuestras ejecuciones tardaron menos de 30 s | Medir el tiempo real con Spring Boot y las pruebas de integración |
 | main protegida con revisión de otro integrante | Ruleset con Pull Request y check obligatorio | Exigir al menos una aprobación de otro integrante |
-| Badge de estado en el README | (completar: se agrega en el paso 5) | Mantenerlo en el README del proyecto |
+| Badge de estado en el README | Cubierto (agregado por el PR #2, que pasó el check obligatorio) | Mantenerlo en el README del proyecto |
 | Construcción de imagen Docker, escaneos de seguridad y despliegue | No incluido | Construir la imagen, escanear dependencias e imagen y desplegar automáticamente |
 
 Faltante más importante para la calidad arquitectónica: medir el umbral sobre el dominio. En una arquitectura hexagonal como la de nuestro proyecto (Pet Finder, Spring Boot), el dominio es la parte que no depende de frameworks y concentra las reglas de negocio; un 80% global puede esconder un dominio poco probado detrás de adaptadores muy cubiertos.
