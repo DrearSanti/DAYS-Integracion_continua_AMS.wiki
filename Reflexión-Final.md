@@ -8,7 +8,7 @@ Responsable: Mateo
 
 ## 2. Qué garantiza y qué no garantiza un 80% de cobertura
 
-Responsable: Antonio
+Un 80% garantiza que la mayoría del código se ejecutó en alguna prueba y que el código nuevo sin probar no pasa desapercibido, como vimos en CI #5. No garantiza calidad: mide ejecución, no verificación. Una prueba sin aserciones sube el porcentaje sin comprobar nada, y el 20% restante puede ser justo la lógica más delicada. Además, la cobertura de líneas no asegura que se recorrieron todas las combinaciones de condiciones ni los valores límite. Por eso las pruebas de `concepto()` se escribieron con aserciones y probando cada límite por ambos lados.
 
 (Conectar con la página Cobertura: líneas ejecutadas contra comportamiento verificado.)
 
