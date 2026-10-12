@@ -15,9 +15,9 @@ Leer en qué paso y con qué mensaje falla el log es lo que permite saber qué a
 
 ## 2. Qué garantiza y qué no garantiza un 80% de cobertura
 
-Un 80% garantiza que la mayoría del código se ejecutó en alguna prueba y que el código nuevo sin probar no pasa desapercibido, como vimos en CI #5. No garantiza calidad: mide ejecución, no verificación. Una prueba sin aserciones sube el porcentaje sin comprobar nada, y el 20% restante puede ser justo la lógica más delicada. Además, la cobertura de líneas no asegura que se recorrieron todas las combinaciones de condiciones ni los valores límite. Por eso las pruebas de `concepto()` se escribieron con aserciones y probando cada límite por ambos lados.
+Responsable: Antonio
 
-(Conectar con la página Cobertura: líneas ejecutadas contra comportamiento verificado.)
+Un 80% garantiza que la mayoría del código se ejecutó en alguna prueba y que el código nuevo sin probar no pasa desapercibido, como vimos en CI #5. No garantiza calidad: mide ejecución, no verificación. Una prueba sin aserciones sube el porcentaje sin comprobar nada, y el 20% restante puede ser justo la lógica más delicada. Además, la cobertura de líneas no asegura que se recorrieron todas las combinaciones de condiciones ni los valores límite. Por eso las pruebas de `concepto()` se escribieron con aserciones y probando cada límite por ambos lados.
 
 ## 3. Por qué el umbral de cobertura se define en el pom.xml y no en el YAML
 

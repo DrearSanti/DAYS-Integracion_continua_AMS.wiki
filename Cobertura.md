@@ -1,5 +1,7 @@
 # Cobertura
 
+Responsable: Antonio
+
 ## Qué mide JaCoCo
 
 JaCoCo instrumenta el bytecode mientras corren las pruebas y registra qué líneas se ejecutaron. La cobertura de líneas es: líneas ejecutadas por al menos una prueba ÷ líneas ejecutables totales. La regla está en el `pom.xml` (propiedad `jacoco.cobertura.minima = 0.80`) y la verifica el objetivo `jacoco:check` durante `mvn verify`.
@@ -8,9 +10,9 @@ JaCoCo instrumenta el bytecode mientras corren las pruebas y registra qué líne
 
 | Momento | Commit | Ejecución | Pruebas | Cobertura de líneas |
 |---|---|---|---|---|
-| Después del TDD | `67c57ef` | CI #4 | 16 / 16 | [__]% |
+| Después del TDD | `67c57ef` | CI #4 | 16 / 16 | 100% (23 de 23) |
 | Rojo por cobertura | `2a3bf7f` | CI #5 | 16 / 16 | 74.2% (23 de 31) |
-| Recuperación | `447745b` | CI #6 | 26 / 26 | [__]% |
+| Recuperación | `447745b` | CI #6 | 26 / 26 | 100% (31 de 31) |
 
 ## Pruebas agregadas
 

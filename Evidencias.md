@@ -50,11 +50,11 @@ Responsable: Mateo
 - Ejecución: [CI #2](https://github.com/DrearSanti/DAYS-Integracion_continua_AMS/actions/runs/38076339495)
 <img width="660" height="1434" alt="image" src="https://github.com/user-attachments/assets/b9a7fd3a-1630-4f0b-ac15-c92ca06c35f8" />
 
-*Figura 14. CI #2 en rojo: falla en el paso de compilación, antes de ejecutar las pruebas*
+*Figura 6. CI #2 en rojo: falla en el paso de compilación, antes de ejecutar las pruebas*
 
 <img width="660" height="1434" alt="image" src="https://github.com/user-attachments/assets/70b6c7b8-99ba-46ad-a15a-a78abd38547f" />
 
-*Figura 15. Log de CI #2: COMPILATION ERROR en testCompile, cannot find symbol para notaNecesariaTercerCorte(double,double)*
+*Figura 7. Log de CI #2: COMPILATION ERROR en testCompile, cannot find symbol para notaNecesariaTercerCorte(double,double)*
 
 **Qué pasó:** se subió solo el archivo `NotaNecesariaTest.java`, que llama al método `notaNecesariaTercerCorte`, que todavía no existía en `CalculadoraNotas`. Al compilar las pruebas, el compilador respondió `cannot find symbol` porque no encontró ese método. Como el código ni siquiera compila, Maven se detiene antes de ejecutar cualquier prueba.
 
@@ -67,7 +67,7 @@ Responsable: Mateo
 
 <img width="660" height="1434" alt="image" src="https://github.com/user-attachments/assets/7d1b110b-b16a-413c-9ca7-ac0c02121622" />
 
-*Figura 16. Log de CI #3: el código compila, pero Surefire reporta pruebas fallidas (There are test failures)*
+*Figura 8. Log de CI #3: el código compila, pero Surefire reporta pruebas fallidas (There are test failures)*
 
 **Qué pasó:** se agregó el método con `return 0;`. Ahora el proyecto compila y las pruebas sí se ejecutan, pero sus aserciones fallan porque el método no calcula nada (se esperaba, por ejemplo, 3.0 y llegó 0.0).
 
@@ -79,19 +79,19 @@ Responsable: Mateo
 
 - Commit: `67c57ef` — "TDD Green: implementación de nota necesaria en el tercer corte"
 - Ejecución: [CI #4](https://github.com/DrearSanti/DAYS-Integracion_continua_AMS/actions/runs/38190739578)
-- Pruebas: 16 de 16 pasando · Cobertura de líneas: **[__]%**
+- Pruebas: 16 de 16 pasando · Cobertura de líneas: **100% (23 de 23)**
 
 
 <img width="660" height="1434" alt="image" src="https://github.com/user-attachments/assets/523f1229-11fb-40ca-a71e-f178245ef15b" />
 
-*Figura 17. CI #4 en verde: todos los pasos del job se completaron*
+*Figura 9. CI #4 en verde: todos los pasos del job se completaron*
 
 <img width="660" height="1434" alt="image" src="https://github.com/user-attachments/assets/dcad2e8a-0304-43c8-9483-f1c3cb9bdf36" />
 
-*Figura 18. Log de CI #4: las 16 pruebas pasan (11 existentes y 5 nuevas de NotaNecesariaTest)*
+*Figura 10. Log de CI #4: las 16 pruebas pasan (11 existentes y 5 nuevas de NotaNecesariaTest)*
 <img width="660" height="1434" alt="image" src="https://github.com/user-attachments/assets/392ef820-c66a-4d6a-bac4-0ec3d8ae6601" />
 
-*Figura 19. Log de CI #4: se cumple el umbral de cobertura y el build termina en BUILD SUCCESS*
+*Figura 11. Log de CI #4: se cumple el umbral de cobertura y el build termina en BUILD SUCCESS*
 
 **Qué pasó:** se implementó `notaNecesariaTercerCorte` despejando la fórmula de la definitiva: `(3.0 - 0.3·corte1 - 0.3·corte2) / 0.4`. Se usa `BigDecimal` para evitar errores de punto flotante y se redondea hacia arriba a una décima (`RoundingMode.CEILING`), para que la nota indicada siempre alcance para aprobar; con redondeo normal se podría indicar una nota que se queda corta por centésimas. Si el resultado supera 5.0 se lanza `IllegalStateException` (ya no es posible aprobar), y si es negativo se devuelve 0.0. Las entradas se validan con el mismo método `validar` del resto de la clase. Las 5 pruebas nuevas y las 11 existentes pasan.
 
@@ -104,14 +104,14 @@ Responsable: Antonio
 - Pruebas: 16 de 16 pasando · Cobertura de líneas: **74.2% (23 de 31)**
 <img width="660" height="1434" alt="image" src="https://github.com/user-attachments/assets/77e0f8dc-d5f7-4d56-aaa7-715a64431a49" />
 
-*Figura 6. Resumen de CI #5: cobertura de líneas 74.2% (23 de 31)*
+*Figura 12. Resumen de CI #5: cobertura de líneas 74.2% (23 de 31)*
 <img width="660" height="1434" alt="image" src="https://github.com/user-attachments/assets/5d298b09-d2a8-4c0d-ad3d-ad9b45c84eac" />
 
-*Figura 7. Log de CI #5: las 16 pruebas pasan sin fallos*
+*Figura 13. Log de CI #5: las 16 pruebas pasan sin fallos*
 
 <img width="660" height="1434" alt="image" src="https://github.com/user-attachments/assets/0c146dd5-831d-4d7a-9c1b-03fb3f0644b6" />
 
-*Figura 8. Log de CI #5: JaCoCo rompe el build porque la cobertura (0.74) está por debajo del mínimo (0.80)*
+*Figura 14. Log de CI #5: JaCoCo rompe el build porque la cobertura (0.74) está por debajo del mínimo (0.80)*
 
 **Qué pasó:** se agregó el método `concepto()` sin ninguna prueba. Las 16 pruebas pasaron, pero ninguna ejecuta las 8 líneas nuevas, así que la cobertura bajó a 74.2%. En la fase `verify`, el objetivo `jacoco:check (verificar-umbral)` compara ese valor con el mínimo de 0.80 definido en el `pom.xml` y rompe el build con el mensaje: `Rule violated for bundle calculadora-notas: lines covered ratio is 0.74, but expected minimum is 0.80`.
 
@@ -123,18 +123,18 @@ Responsable: Antonio
 
 - Commit: `447745b` — "Cobertura Green: pruebas de concepto"
 - Ejecución: [CI #6](https://github.com/DrearSanti/DAYS-Integracion_continua_AMS/actions/runs/38203111738)
-- Pruebas: 26 de 26 pasando · Cobertura de líneas: **[__]%**
+- Pruebas: 26 de 26 pasando · Cobertura de líneas: **100% (31 de 31)**
 <img width="660" height="1434" alt="image" src="https://github.com/user-attachments/assets/9a0bf712-37ef-4add-8183-8c4f7ecf5892" />
 
-*Figura 9. CI #6 en verde: todos los pasos del job se completaron*
+*Figura 15. CI #6 en verde: todos los pasos del job se completaron*
 
 <img width="660" height="1434" alt="image" src="https://github.com/user-attachments/assets/b72a67a2-66c7-4e5a-a8a7-28c3ee16c923" />
 
-*Figura 10. Log de CI #6: 26 pruebas sin fallos (21 en CalculadoraNotasTest y 5 en NotaNecesariaTest)*
+*Figura 16. Log de CI #6: 26 pruebas sin fallos (21 en CalculadoraNotasTest y 5 en NotaNecesariaTest)*
 
 <img width="660" height="1434" alt="image" src="https://github.com/user-attachments/assets/b0877bff-8027-4f6e-9c14-2f0a136c5798" />
 
-*Figura 11. Log de CI #6: JaCoCo confirma que se cumple el umbral y el build termina en BUILD SUCCESS*
+*Figura 17. Log de CI #6: JaCoCo confirma que se cumple el umbral y el build termina en BUILD SUCCESS*
 
 
 **Qué pasó:** se agregaron 10 casos de prueba para `concepto()` que recorren las cuatro ramas, sus valores límite y las entradas inválidas. Todas tienen aserciones. El log muestra `All coverage checks have been met` y `BUILD SUCCESS`, sin modificar el umbral del `pom.xml`.
@@ -147,7 +147,7 @@ Responsable: Santiago
 
 <img src="https://raw.githubusercontent.com/wiki/DrearSanti/DAYS-Integracion_continua_AMS/imagenes/11-historial-commits.png" width="700" alt="Historial de commits de main"/>
 
-*Figura. Historial de main: cada commit muestra su autor y el resultado de su pipeline (check verde o X roja).*
+*Figura 18. Historial de main: cada commit muestra su autor y el resultado de su pipeline (check verde o X roja).*
 
 | Orden | Commit | Autor | Mensaje | Pipeline |
 |---|---|---|---|---|
