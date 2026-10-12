@@ -1,3 +1,5 @@
+Responsable: Santiago
+
 Esta sección se ejecuta al final del taller, después de los pasos 3 y 4, porque con el ruleset activo ya no se puede hacer push directo a main.
 
 ## Configuración del ruleset

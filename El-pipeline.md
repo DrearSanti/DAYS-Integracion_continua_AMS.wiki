@@ -1,3 +1,5 @@
+Responsable: Santiago
+
 Esta página explica qué hace cada bloque del archivo `.github/workflows/ci.yml` y qué papel juega el `pom.xml`.
 
 ## Visión general

@@ -1,6 +1,10 @@
 Cada evidencia lleva captura de pantalla, enlace a la ejecución en la pestaña Actions y una explicación breve de lo que muestra el log. La rúbrica pide logs explicados, no solo capturas.
 
-## 1. Primer pipeline en verde
+## 1. Primer pipeline en verde (paso 2)
+
+Responsable: Santiago
+
+- Commit: `e7dad1a` (e7dad1a73975ce55c5a80743a870804943653a54) "Primer pipeline: agrega integrantes.txt"
 - Enlace a la ejecución: https://github.com/DrearSanti/DAYS-Integracion_continua_AMS/actions/runs/38059382013
 
 Captura de la ejecución completa en verde:
