@@ -45,8 +45,16 @@ Responsable: Mateo
 
 ### Rojo por compilación
 
+
 - Commit: `f33dcae` — "TDD Red: prueba de nota necesaria en el tercer corte"
 - Ejecución: [CI #2](https://github.com/DrearSanti/DAYS-Integracion_continua_AMS/actions/runs/38076339495)
+<img width="660" height="1434" alt="image" src="https://github.com/user-attachments/assets/b9a7fd3a-1630-4f0b-ac15-c92ca06c35f8" />
+
+*Figura 14. CI #2 en rojo: falla en el paso de compilación, antes de ejecutar las pruebas*
+
+<img width="660" height="1434" alt="image" src="https://github.com/user-attachments/assets/70b6c7b8-99ba-46ad-a15a-a78abd38547f" />
+
+*Figura 15. Log de CI #2: COMPILATION ERROR en testCompile, cannot find symbol para notaNecesariaTercerCorte(double,double)*
 
 **Qué pasó:** se subió solo el archivo `NotaNecesariaTest.java`, que llama al método `notaNecesariaTercerCorte`, que todavía no existía en `CalculadoraNotas`. Al compilar las pruebas, el compilador respondió `cannot find symbol` porque no encontró ese método. Como el código ni siquiera compila, Maven se detiene antes de ejecutar cualquier prueba.
 
